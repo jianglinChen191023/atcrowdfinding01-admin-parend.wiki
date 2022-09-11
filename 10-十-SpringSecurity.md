@@ -1,6 +1,49 @@
+- [十 SpringSecurity](#十-springsecurity)
+  - [1. 什么是 SpringSecurity](#1-什么是-springsecurity)
+  - [2. 为什么使用 Spring Security](#2-为什么使用-spring-security)
+  - [3. 怎么使用 Spring Security](#3-怎么使用-spring-security)
+    - [3.1 Srping Security 入门](#31-srping-security-入门)
+      - [3.1.1 下载需要的资源文件 `git clone https://github.com/spring-guides/gs-securing-web.git`](#311-下载需要的资源文件-git-clone-httpsgithubcomspring-guidesgs-securing-webgit)
+      - [3.1.2 初始化一个项目](#312-初始化一个项目)
+      - [3.1.3 视图](#313-视图)
+      - [3.1.4 配置 SpringMVC 的类](#314-配置-springmvc-的类)
+      - [3.1.5 设置 Spring Security](#315-设置-spring-security)
+      - [3.1.6 结果](#316-结果)
+      - [3.1.6 Push](#316-push)
+    - [3.2 Srping Security 的访问控制](#32-srping-security-的访问控制)
+      - [3.2.1 请求匹配调度和授权 - 示例](#321-请求匹配调度和授权---示例)
+      - [3.2.2 方法安全 - 示例](#322-方法安全---示例)
+      - [3.2.3 授权 HTTP 请求](#323-授权-http-请求)
+        - [3.2.3.1 题目:	/helllo 路径要求拥有 `USER`角色, /helllo_2 路径要求拥有 `ADMIN`角色](#3231-题目helllo-路径要求拥有-user角色-helllo_2-路径要求拥有-admin角色)
+      - [3.2.4 Push](#324-push)
+    - [3.3 无权限403-自定义403页面](#33-无权限403-自定义403页面)
+      - [3.3.1 403 页面](#331-403-页面)
+      - [3.3.2 403 跳转](#332-403-跳转)
+      - [3.3.3 配置](#333-配置)
+    - [3.4 记住我](#34-记住我)
+      - [3.4.1 内存版](#341-内存版)
+      - [3.4.2 数据库版 - 配置数据库](#342-数据库版---配置数据库)
+        - [3.4.2.1 相关依赖](#3421-相关依赖)
+        - [3.4.2.2 配置数据库](#3422-配置数据库)
+        - [3.4.2.3 mapper](#3423-mapper)
+        - [3.4.2.4 entity](#3424-entity)
+        - [3.4.2.5 测试](#3425-测试)
+      - [3.4.3 数据库版 - 启用令牌仓库功能](#343-数据库版---启用令牌仓库功能)
+        - [3.4.3.1 建表 - 类 `JdbcTokenRepositoryImpl`](#3431-建表---类-jdbctokenrepositoryimpl)
+        - [3.4.3.2 配置](#3432-配置)
+        - [3.4.3.3 登录 - 发现数据库中多了个数据](#3433-登录---发现数据库中多了个数据)
+        - [3.4.3.4 注销 - 发现数据库中存储的数据记录被删除了](#3434-注销---发现数据库中存储的数据记录被删除了)
+    - [3.5 数据库登录认证](#35-数据库登录认证)
+      - [3.5.1 了解 Srping Security 默认实现](#351-了解-srping-security-默认实现)
+      - [3.5.2 自定义数据库查询方式](#352-自定义数据库查询方式)
+        - [3.5.2.1 Admin](#3521-admin)
+      - [3.5.3 密码加密](#353-密码加密)
+        - [3.5.3.1 `WebSecurityConfig`](#3531-websecurityconfig)
+        - [3.5.3.2 `MyUserDetailsService`](#3532-myuserdetailsservice)
+
 # 十 SpringSecurity
 
->  git checkout -b 10.0.0_spring_security
+git checkout -b 10.0.0_spring_security
 
 
 
@@ -32,7 +75,7 @@ https://github.com/jianglinChen191023/security-1
 
 - 使用 Idea 克隆
 
-![img](https://img-blog.csdnimg.cn/img_convert/233b6dbb0aecc8bdcf30d1691601e246.png)
+![img](https://cdn.nlark.com/yuque/0/2022/png/12811585/1658049953186-a08f66ac-8816-4e8f-bee1-13f41ddd976b.png)
 
 
 
@@ -40,9 +83,9 @@ https://github.com/jianglinChen191023/security-1
 
 - Dependencies 选择`Spring Web`和`Thymeleaf`
 
-![img](https://img-blog.csdnimg.cn/img_convert/406ceb61bcde723f4129644e2542b4ea.png)
+![img](https://cdn.nlark.com/yuque/0/2022/png/12811585/1658050362305-5f09a126-dae6-4ff5-a3c2-56fc4afa7238.png)
 
-![img](https://img-blog.csdnimg.cn/img_convert/ef9b8f80aaa744b49a24b5c2d56d491f.png)
+![img](https://cdn.nlark.com/yuque/0/2022/png/12811585/1658050399118-cc956163-6220-488f-8f58-eeb2cab760a3.png)
 
 
 
@@ -220,19 +263,19 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
 1. **应用程序启动后，将浏览器指向**[http://localhost:8080](http://localhost:8080/)**. 您应该会看到主页，如下图所示：**
 
-![img](https://img-blog.csdnimg.cn/img_convert/24a37e769f7a0c5caec675f2f751a4b3.png)
+![img](https://cdn.nlark.com/yuque/0/2022/png/12811585/1658052240955-07e2950c-cda1-452d-bf81-65dd1b292b5b.png)
 
 
 
 1. **当您单击该链接时，它会尝试将您带到位于 的问候语页面/hello。但是，由于该页面是安全的并且您还没有登录，它会将您带到登录页面，如下图所示：**
 
-![img](https://img-blog.csdnimg.cn/img_convert/d6abb7ae7f70d2b16128b82462c11ba8.png)
+![img](https://cdn.nlark.com/yuque/0/2022/png/12811585/1658052295987-e1816846-b932-4e26-a362-e0c381669a2b.png)
 
 
 
 1. **在登录页面，分别输入用户名和密码字段，以测试用户身份user登录password。提交登录表单后，您将通过身份验证，然后进入欢迎页面，如下图所示：**
 
-![img](https://img-blog.csdnimg.cn/img_convert/01f52b818bbfad176d0bfa3bbfcb6322.png)
+![img](https://cdn.nlark.com/yuque/0/2022/png/12811585/1658052325920-304a8c12-db2c-4025-8638-9aff09635a11.png)
 
 
 
@@ -242,7 +285,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
 #### 3.1.6 Push
 
-![img](https://img-blog.csdnimg.cn/img_convert/45aa06bc65faa17569a265349b4b9b64.png)
+![img](https://cdn.nlark.com/yuque/0/2022/png/12811585/1658052505446-b7d58192-3fc5-4e8a-acd2-5b6dc2e3a16b.png)
 
 
 
@@ -415,13 +458,13 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
 - 无权限会跳转到 403 页面
 
-![img](https://img-blog.csdnimg.cn/img_convert/47f57003df7a789204c115760aede9d9.png)
+![img](https://cdn.nlark.com/yuque/0/2022/png/12811585/1658542569288-c3d79ff2-621b-42b1-882d-91f7e5e18f84.png)
 
 
 
 #### 3.2.4 Push
 
-![img](https://img-blog.csdnimg.cn/img_convert/848ff57e5c6d14e8686bae0121c99f1e.png)
+![img](https://cdn.nlark.com/yuque/0/2022/png/12811585/1658545690924-062994b0-8fff-4c4a-a572-3fa1c7023e8c.png)
 
 ### 3.3 无权限403-自定义403页面
 
@@ -550,7 +593,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 }
 ```
 
-![img](https://img-blog.csdnimg.cn/img_convert/93a9299ee547898ed052b4723bf6d7c7.png)
+![img](https://cdn.nlark.com/yuque/0/2022/png/12811585/1659149675444-17b7d73d-8fe0-4a2a-ba9d-f5eeae0dc7f1.png)
 
 
 
@@ -725,7 +768,7 @@ spring.datasource.druid.filter.config.enabled=true
 
 
 
-此处为语雀加密文本卡片，点击链接查看：https://www.yuque.com/lingchen-bf1rc/hoahc6/dr7gqc#W5fIZ
+此处为语雀加密文本卡片，点击链接查看：https://www.yuque.com/lingchen-bf1rc/hoahc6/mprgw1#W5fIZ
 
 
 
@@ -960,7 +1003,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
 - 重启程序还是登录状态
 
-![img](https://img-blog.csdnimg.cn/img_convert/767a8f59322d4877d5fb87265276d090.png)
+![img](https://cdn.nlark.com/yuque/0/2022/png/12811585/1659407895149-15823bdf-11b6-4b15-9c82-c5664b45a821.png)
 
 
 
@@ -974,7 +1017,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
 - 默认使用 `JdbcDaoImpl`类的方法查询数据库
 
-![img](https://img-blog.csdnimg.cn/img_convert/68b8a2099ccf46b24218bab3dc4b3196.png)
+![img](https://cdn.nlark.com/yuque/0/2022/png/12811585/1659408347518-1328bbc4-ab34-43a5-be8b-080907e49f12.png)
 
 - Spring Security 的默认实现已经将 SQL 语句硬编码在 JdbcDaoImpl 类中, 这种情况下, 我们有下面三种选择
 
@@ -1369,4 +1412,5 @@ public class MyUserDetailsService implements UserDetailsService {
 
 
 
-![img](https://img-blog.csdnimg.cn/img_convert/0602b18057432231fd1b906a37503ada.png)
+![img](https://cdn.nlark.com/yuque/0/2022/png/12811585/1659445755386-a675f84d-e70f-47f8-ac12-d6a2281ae6e5.png)
+
