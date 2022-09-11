@@ -1,6 +1,24 @@
+- [九 Admin 分配 Role](#九-admin-分配-role)
+  - [1 目标](#1-目标)
+  - [2. 思路](#2-思路)
+  - [3 代码](#3-代码)
+    - [3.1 给 Admin 分配 Role](#31-给-admin-分配-role)
+      - [3.1.1 完整页面](#311-完整页面)
+      - [3.1.2 Push](#312-push)
+    - [3.2 给 Role 分配 Auth <角色分配权限>](#32-给-role-分配-auth-角色分配权限)
+      - [3.2.1 目标](#321-目标)
+      - [3.2.2 思路](#322-思路)
+      - [3.2.3 代码](#323-代码)
+      - [3.1.4 Push](#314-push)
+    - [3.2 给 Menu 分配 Auth](#32-给-menu-分配-auth)
+  - [4 数据库](#4-数据库)
+    - [4.1 用户和角色中间表](#41-用户和角色中间表)
+    - [4.2 权限表](#42-权限表)
+    - [4.2 角色和权限中间表](#42-角色和权限中间表)
+
 # 九 Admin 分配 Role
 
-> git checkout -b 9.0.0_admin_role
+git checkout -b 9.0.0_admin_role
 
 ## 1 目标
 
@@ -10,15 +28,15 @@
 
 - 通过页面操作把 Admin 和 Role 之间的`关联关系`保存到数据库
 
-- - 中间表 - inner_admin_role
+  - 中间表 - inner_admin_role
 
 
 
 ## 2. 思路
 
-![img](https://img-blog.csdnimg.cn/img_convert/26c81d71af49c1abcee181d6131b4b6a.jpeg)
+![img](https://cdn.nlark.com/yuque/0/2022/jpeg/12811585/1657785409303-c8358173-f362-4114-b416-b086c001d9c5.jpeg)
 
-![img](https://img-blog.csdnimg.cn/img_convert/2a0f67a9e44818f2e435dcb26780b122.png)
+![img](https://cdn.nlark.com/yuque/0/2022/png/12811585/1657786480711-3b24cbc9-3706-4f6f-86f7-59ca1ed28f92.png)
 
 
 
@@ -285,7 +303,7 @@ void insertNewRelationship(@Param("adminId") Integer adminId,@Param("roleIdList"
 
 1. **Bug1**
 
-![img](https://img-blog.csdnimg.cn/img_convert/58f743f75f997f08a33e372a7f8ac292.png)
+![img](https://cdn.nlark.com/yuque/0/2022/png/12811585/1657869785663-8aa27308-0d9c-499d-b9af-271af2947a82.png)
 
 1. **解决 Bug1: 把已分配的 option 全部选中**
 
@@ -393,7 +411,7 @@ $("#submitBtn").click(function () {
 
 #### 3.1.2 Push
 
-![img](https://img-blog.csdnimg.cn/img_convert/6e204e499bdf56c8d8eb5fc5ee316354.png)
+![img](https://cdn.nlark.com/yuque/0/2022/png/12811585/1657878284677-ebf90847-065e-460d-97ef-cb4cfe6ae4d3.png)
 
 ### 3.2 给 Role 分配 Auth <角色分配权限>
 
@@ -403,7 +421,7 @@ $("#submitBtn").click(function () {
 
 #### 3.2.2 思路
 
-![img](https://img-blog.csdnimg.cn/img_convert/fc27e56ccf3cbb0d07c5bd8f81770ced.png)
+![img](https://cdn.nlark.com/yuque/0/2022/png/12811585/1657871391446-e5017aaa-5d37-47b2-8484-8f8479715551.png)
 
 
 
@@ -411,11 +429,11 @@ $("#submitBtn").click(function () {
 
 1. **打开模态框, 给按钮绑定点击响应函数,** `**my-role.js**`
 
-![img](https://img-blog.csdnimg.cn/img_convert/b159e0b97cd5a21fbdabdb047f36eaa9.png)
+![img](https://cdn.nlark.com/yuque/0/2022/png/12811585/1657956302847-e9cab19d-a758-417c-9235-01886a648afe.png)
 
 - fillTableBody 函数中
 
-- - 加一个 id
+  - 加一个 id
   - 一个 class: checkBtn
 
 ```html
@@ -552,7 +570,7 @@ public class AuthServiceImpl implements AuthService {
 
 1. **适配树形结构数据**
 
-![img](https://img-blog.csdnimg.cn/img_convert/8303bfb640a0583a1ef33be0c5a9bd90.png)
+![img](https://cdn.nlark.com/yuque/0/2022/png/12811585/1657959660561-b9adb685-0f09-4a27-aacf-a6fe2f6a9f35.png)
 
 ```javascript
 var setting = {
@@ -807,7 +825,7 @@ public void saveRoleAuthRelationship(Map<String, List<Integer>> map) {
 
 #### 3.1.4 Push
 
-![img](https://img-blog.csdnimg.cn/img_convert/353377c05746d99c3f4bcdaa94d657d4.png)
+![img](https://cdn.nlark.com/yuque/0/2022/png/12811585/1657979783597-c04a0887-76ba-478f-85ba-77ac696a2cca.png)
 
 ### 3.2 给 Menu 分配 Auth
 
